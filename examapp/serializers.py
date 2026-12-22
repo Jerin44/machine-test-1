@@ -15,4 +15,4 @@ class FoodSerializers(serializers.ModelSerializer):
     )
     class Meta:
         model=Food
-        fields=['id','food_name','price','quantity','category_name']
+        fields=['id','food_name','price','quantity','category']
