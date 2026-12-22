@@ -41,3 +41,11 @@ def category_list(request):
     category_obj=Category.objects.all()
     serializer_obj=CategorySerializers(category_obj,many=True)
     return Response(serializer_obj.data)
+
+@api_view(['POST'])
+def add_category(request):
+    categoryserializer=CategorySerializers(data=request.data)
+    if CategorySerializers.is_valid():
+        categoryserializer.save()
+        return Response("category saved")
+    return Response(categoryserializer.errors)
