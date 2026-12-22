@@ -34,3 +34,10 @@ def food_details(request,id):
     foodserializers_obj=FoodSerializers(data,many=False)
     json_obj=foodserializers_obj.data
     return Response(json_obj)
+
+
+@api_view(['GET'])
+def category_list(request):
+    category_obj=Category.objects.all()
+    serializer_obj=CategorySerializers(category_obj,many=True)
+    return Response(serializer_obj.data)
