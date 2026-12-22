@@ -7,6 +7,12 @@ class CategorySerializers(serializers.ModelSerializer):
         fields="__all__"
 
 class FoodSerializers(serializers.ModelSerializer):
+
+    category=CategorySerializers(
+        source="category_set",
+        many=True,
+        read_only=True
+    )
     class Meta:
         model=Food
-        fields="__all__"
+        fields=['id','food_name','price','quantity','category_name']
