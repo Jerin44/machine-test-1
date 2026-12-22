@@ -28,3 +28,9 @@ def update_food(request,id):
         return Response("updated")
     return Response(serializer_obj.errors)
 
+@api_view(['GET'])
+def food_details(request,id):
+    data=Food.objects.get(id=id)
+    foodserializers_obj=FoodSerializers(data,many=False)
+    json_obj=foodserializers_obj.data
+    return Response(json_obj)
